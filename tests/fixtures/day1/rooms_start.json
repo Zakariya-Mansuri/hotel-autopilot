@@ -1,0 +1,165 @@
+{
+  "rooms": [
+    {
+      "room": 101,
+      "floor": 1,
+      "type": "single",
+      "occupied_by": "B4222",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 102,
+      "floor": 1,
+      "type": "single",
+      "occupied_by": null,
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 103,
+      "floor": 1,
+      "type": "double",
+      "occupied_by": "B4200",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 104,
+      "floor": 1,
+      "type": "double",
+      "occupied_by": "B4237",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 105,
+      "floor": 1,
+      "type": "family",
+      "occupied_by": "B4235",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 201,
+      "floor": 2,
+      "type": "single",
+      "occupied_by": "B4241",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 202,
+      "floor": 2,
+      "type": "single",
+      "occupied_by": "B4230",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 203,
+      "floor": 2,
+      "type": "double",
+      "occupied_by": "B4198",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 204,
+      "floor": 2,
+      "type": "double",
+      "occupied_by": "B4245",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 205,
+      "floor": 2,
+      "type": "family",
+      "occupied_by": "B4204",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 301,
+      "floor": 3,
+      "type": "single",
+      "occupied_by": null,
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 302,
+      "floor": 3,
+      "type": "single",
+      "occupied_by": null,
+      "clean": false,
+      "cleaner_inside": false
+    },
+    {
+      "room": 303,
+      "floor": 3,
+      "type": "double",
+      "occupied_by": "B4193",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 304,
+      "floor": 3,
+      "type": "double",
+      "occupied_by": "B4212",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 305,
+      "floor": 3,
+      "type": "family",
+      "occupied_by": "B4216",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 401,
+      "floor": 4,
+      "type": "single",
+      "occupied_by": "B4231",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 402,
+      "floor": 4,
+      "type": "single",
+      "occupied_by": null,
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 403,
+      "floor": 4,
+      "type": "double",
+      "occupied_by": "B4195",
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 404,
+      "floor": 4,
+      "type": "double",
+      "occupied_by": null,
+      "clean": true,
+      "cleaner_inside": false
+    },
+    {
+      "room": 405,
+      "floor": 4,
+      "type": "family",
+      "occupied_by": null,
+      "clean": false,
+      "cleaner_inside": false
+    }
+  ],
+  "hotel_time": "06:50"
+}

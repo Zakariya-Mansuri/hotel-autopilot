@@ -1,0 +1,32 @@
+[project]
+name = "hotel-autopilot"
+version = "0.1.0"
+description = "Runs a pretend 20-room hotel through its API: rooms, cleaning, repairs, guest messages and incidents."
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["observations", "tools"]
+
+[tool.ruff.lint]
+# E/W pycodestyle (PEP 8), F pyflakes, I import order, N naming, UP modern syntax,
+# B bugbear, SIM simplifications, D docstrings (every module/class/function documented).
+select = ["E", "W", "F", "I", "N", "UP", "B", "SIM", "D"]
+ignore = ["D203", "D213"]  # use the Google layout: summary on the first line
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D100", "D103"]  # test functions are named after what they check
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["hotel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

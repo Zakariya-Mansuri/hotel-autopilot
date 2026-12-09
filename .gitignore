@@ -1,0 +1,10 @@
+.env
+observations/
+postman/*.postman_environment.json
+__pycache__/
+*.pyc
+.venv/
+logs/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/

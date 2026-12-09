@@ -1,0 +1,99 @@
+{
+  "report_time": "06:00",
+  "page": 1,
+  "pages": 3,
+  "bookings": [
+    {
+      "booking_id": "B4193",
+      "guest": "Xin Quinn",
+      "room_type": "double",
+      "children": 0,
+      "step_free": false,
+      "nights": 4,
+      "status": "in_house",
+      "room": 303,
+      "comment": ""
+    },
+    {
+      "booking_id": "B4195",
+      "guest": "Chen Murphy",
+      "room_type": "double",
+      "children": 0,
+      "step_free": false,
+      "nights": 2,
+      "status": "in_house",
+      "room": 403,
+      "comment": ""
+    },
+    {
+      "booking_id": "B4198",
+      "guest": "Liam Quinn",
+      "room_type": "double",
+      "children": 0,
+      "step_free": false,
+      "nights": 2,
+      "status": "in_house",
+      "room": 203,
+      "comment": ""
+    },
+    {
+      "booking_id": "B4200",
+      "guest": "Maria Xu",
+      "room_type": "double",
+      "children": 0,
+      "step_free": false,
+      "nights": 2,
+      "status": "in_house",
+      "room": 103,
+      "comment": ""
+    },
+    {
+      "booking_id": "B4204",
+      "guest": "Quentin Evans",
+      "room_type": "family",
+      "children": 0,
+      "step_free": false,
+      "nights": 3,
+      "status": "in_house",
+      "room": 205,
+      "comment": ""
+    },
+    {
+      "booking_id": "B4212",
+      "guest": "Tara Nguyen",
+      "room_type": "double",
+      "children": 0,
+      "step_free": false,
+      "nights": 1,
+      "status": "in_house",
+      "room": 304,
+      "comment": "",
+      "checkout_due": "09:15"
+    },
+    {
+      "booking_id": "B4216",
+      "guest": "Bella Walker",
+      "room_type": "family",
+      "children": 0,
+      "step_free": false,
+      "nights": 4,
+      "status": "in_house",
+      "room": 305,
+      "comment": "",
+      "checkout_due": "08:30"
+    },
+    {
+      "booking_id": "B4222",
+      "guest": "Dev Fischer",
+      "room_type": "single",
+      "children": 0,
+      "step_free": false,
+      "nights": 4,
+      "status": "in_house",
+      "room": 101,
+      "comment": "",
+      "checkout_due": "10:30"
+    }
+  ],
+  "hotel_time": "06:49"
+}

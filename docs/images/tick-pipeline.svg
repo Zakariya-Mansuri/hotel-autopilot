@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>One planning tick, every 0.5 seconds</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+  <rect width="900" height="400" fill="#ffffff"/>
+  <text x="20" y="28" font-size="18" font-weight="600" fill="#1f2937">How the program works: read, plan, check, send</text>
+  <text x="20" y="48" font-size="12" fill="#6b7280">Pollers keep the state fresh; every 0.5 s the tick plans everything again from the state (level-triggered: a failed call is simply planned again).</text>
+
+  <!-- API -->
+  <rect x="20" y="170" width="110" height="70" rx="10" fill="#f3f4f6" stroke="#6b7280"/>
+  <text x="75" y="200" font-size="14" font-weight="600" text-anchor="middle" fill="#111827">Hotel API</text>
+  <text x="75" y="220" font-size="11" text-anchor="middle" fill="#4b5563">api/client.py</text>
+
+  <!-- pollers -->
+  <rect x="170" y="80" width="140" height="92" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="240" y="102" font-size="14" font-weight="600" text-anchor="middle" fill="#0c4a6e">Pollers</text>
+  <text x="240" y="122" font-size="11" text-anchor="middle" fill="#075985">events every 1 s</text>
+  <text x="240" y="138" font-size="11" text-anchor="middle" fill="#075985">rooms every 2 s</text>
+  <text x="240" y="154" font-size="11" text-anchor="middle" fill="#075985">bookings every hotel hour</text>
+  <text x="240" y="186" font-size="10" text-anchor="middle" fill="#6b7280">main.py</text>
+
+  <!-- state -->
+  <rect x="350" y="80" width="150" height="92" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="425" y="102" font-size="14" font-weight="600" text-anchor="middle" fill="#4c1d95">HotelState</text>
+  <text x="425" y="122" font-size="11" text-anchor="middle" fill="#5b21b6">rooms, bookings, messages</text>
+  <text x="425" y="138" font-size="11" text-anchor="middle" fill="#5b21b6">repairs, staff, policy</text>
+  <text x="425" y="154" font-size="11" text-anchor="middle" fill="#5b21b6">dedupe, ignore stale</text>
+  <text x="425" y="186" font-size="10" text-anchor="middle" fill="#6b7280">state/store.py</text>
+
+  <!-- readers -->
+  <rect x="350" y="250" width="150" height="92" rx="10" fill="#fef3c7" stroke="#d97706"/>
+  <text x="425" y="272" font-size="14" font-weight="600" text-anchor="middle" fill="#78350f">Text readers</text>
+  <text x="425" y="292" font-size="11" text-anchor="middle" fill="#92400e">comment → RoomNeeds</text>
+  <text x="425" y="308" font-size="11" text-anchor="middle" fill="#92400e">message → analysis + reply</text>
+  <text x="425" y="324" font-size="11" text-anchor="middle" fill="#92400e">notice → policy windows</text>
+  <text x="425" y="358" font-size="10" text-anchor="middle" fill="#6b7280">cognition/ (rules now, LLM next)</text>
+
+  <!-- planners -->
+  <rect x="540" y="80" width="160" height="160" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="620" y="102" font-size="14" font-weight="600" text-anchor="middle" fill="#14532d">Planners (pure)</text>
+  <g font-size="11" fill="#166534" text-anchor="middle">
+    <text x="620" y="124">1. moves (notice, safety)</text>
+    <text x="620" y="142">2. assign arrivals</text>
+    <text x="620" y="160">3. cleaning (EDF)</text>
+    <text x="620" y="178">4. repairs</text>
+    <text x="620" y="196">5. replies</text>
+  </g>
+  <text x="620" y="222" font-size="10" text-anchor="middle" fill="#6b7280">planning/*.py</text>
+
+  <!-- guards -->
+  <rect x="740" y="80" width="140" height="70" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="810" y="108" font-size="14" font-weight="600" text-anchor="middle" fill="#7f1d1d">Guards</text>
+  <text x="810" y="128" font-size="11" text-anchor="middle" fill="#991b1b">refuse unsafe actions</text>
+  <text x="810" y="164" font-size="10" text-anchor="middle" fill="#6b7280">guards.py</text>
+
+  <!-- executor -->
+  <rect x="740" y="200" width="140" height="80" rx="10" fill="#fce7f3" stroke="#db2777"/>
+  <text x="810" y="226" font-size="14" font-weight="600" text-anchor="middle" fill="#831843">Executor</text>
+  <text x="810" y="246" font-size="11" text-anchor="middle" fill="#9d174d">send, no duplicates</text>
+  <text x="810" y="262" font-size="11" text-anchor="middle" fill="#9d174d">result → state change</text>
+  <text x="810" y="296" font-size="10" text-anchor="middle" fill="#6b7280">executor.py</text>
+
+  <!-- arrows -->
+  <g stroke="#4b5563" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <path d="M 130 190 L 168 150"/>
+    <path d="M 310 126 L 348 126"/>
+    <path d="M 425 172 L 425 248"/>
+    <path d="M 500 296 L 560 296 L 600 242"/>
+    <path d="M 500 126 L 538 126"/>
+    <path d="M 700 115 L 738 115"/>
+    <path d="M 810 150 L 810 198"/>
+    <path d="M 740 262 C 500 400, 200 380, 100 242"/>
+    <path d="M 760 280 C 640 330, 560 230, 480 174" stroke-dasharray="5 4"/>
+  </g>
+  <text x="330" y="380" font-size="11" fill="#4b5563">POST /assign /clean /repair /reply</text>
+  <text x="560" y="318" font-size="11" fill="#4b5563">results update the state at once</text>
+</svg>

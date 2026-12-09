@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "Azzurro Hotel API (interview)",
+    "description": "All endpoints of the hotel system. Select the 'Hotel - interview' environment (imports from hotel.postman_environment.example.json; put your key in apiKey). GET /events stores the returned `next` into {{after}} so pressing Send again gives only newer events.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{apiKey}}", "type": "string" }]
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+          "try { const j = pm.response.json(); if (j && j.hotel_time) console.log('hotel_time', j.hotel_time); } catch (e) {}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "https://ai-interview.azzurrohotels.com:3007/api/hotel/v1" }
+  ],
+  "item": [
+    {
+      "name": "Read",
+      "item": [
+        {
+          "name": "GET status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/status", "description": "Whether the day has finished. 409 = no day running." }
+        },
+        {
+          "name": "GET rooms",
+          "request": { "method": "GET", "url": "{{baseUrl}}/rooms", "description": "Live room state: room, floor, type, occupied_by, clean, cleaner_inside." }
+        },
+        {
+          "name": "GET bookings",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bookings", "description": "Booking report. Refreshed once per hotel hour: can be stale. Use events for live state." }
+        },
+        {
+          "name": "GET events (from after)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j && j.next !== undefined && j.next !== null) { pm.environment.set('after', j.next); console.log('after ->', j.next); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/events?after={{after}}", "host": ["{{baseUrl}}"], "path": ["events"], "query": [{ "key": "after", "value": "{{after}}" }] },
+            "description": "Up to 50 events after the cursor. The test script saves `next` into {{after}}."
+          }
+        },
+        {
+          "name": "GET events (from start)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/events?after=0", "host": ["{{baseUrl}}"], "path": ["events"], "query": [{ "key": "after", "value": "0" }] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Act",
+      "item": [
+        {
+          "name": "POST assign",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/assign",
+            "body": { "mode": "raw", "raw": "{\n  \"booking_id\": \"{{bookingId}}\",\n  \"room\": \"{{room}}\"\n}" },
+            "description": "Give a booking a room. If the guest is already staying this MOVES them. No sanity check server-side."
+          }
+        },
+        {
+          "name": "POST clean",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/clean",
+            "body": { "mode": "raw", "raw": "{\n  \"room\": \"{{room}}\"\n}" },
+            "description": "Send a cleaner (2 cleaners, 30 min each). Never into an occupied room."
+          }
+        },
+        {
+          "name": "POST repair",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/repair",
+            "body": { "mode": "raw", "raw": "{\n  \"room\": \"{{room}}\"\n}" },
+            "description": "Send the repair person (1 person, 45 min). Within 2 h of a report."
+          }
+        },
+        {
+          "name": "POST reply",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/reply",
+            "body": { "mode": "raw", "raw": "{\n  \"message_id\": \"{{messageId}}\",\n  \"text\": \"Thank you for letting us know. We are on it.\",\n  \"topics\": [\"question\"],\n  \"escalate\": false\n}" },
+            "description": "ONE reply per message. topics: room_problem, noise, late_arrival, early_checkin, refund, lost_property, safety, question. escalate=true only for refund or safety."
+          }
+        }
+      ]
+    }
+  ]
+}

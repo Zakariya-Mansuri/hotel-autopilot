@@ -1,0 +1,12 @@
+{
+ "booking_id": "B7268",
+ "guest": "Will Murphy",
+ "room_type": "single",
+ "children": 0,
+ "step_free": false,
+ "nights": 3,
+ "status": "lost",
+ "room": null,
+ "comment": "My father uses a wheelchair.",
+ "arrival_time": "7:30pm"
+}
